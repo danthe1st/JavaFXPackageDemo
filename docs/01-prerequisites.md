@@ -19,13 +19,22 @@ _(WIP: In the future, it would be the intention for potential contributors to po
 specific, per-distro, requirements)_ 
 
 ## Windows
-Windows requires several things to be considered but, I must confess, I do not have the experience myself to give details.
-I am aware, in passing, that something known as the WiX Toolset is required to create `.exe` files. Furthermore, I have 
-vague memories of, when doing literally anything on Windows to do with development, having to configure the PATH to 
-actually get the PC to recognise where all the dependencies are. 
+Unlike Linux, Windows requires the "Wix Toolset" to be able to create the Windows installer for the application. Whilst
+a bit more of a pain, it does actually lead to a much smoother installation process than the alternatives for macOS and
+Linux. 
 
-_(WIP: If anyone is more versed in the details / headaches of building on Windows, I would be very much grateful for your
-contribution to the documentation!)_
+Firstly, you need to install [Wix Toolset v3](https://github.com/wixtoolset/wix3). Whilst wix3 is out of support, it
+is what jpackage is designed to use. (_If anyone knows how to set up jpackage utilising the currently supported wix 
+version, please feel free to make a contribution to update this section_).
+
+As it is a windows application, it is required for you to manually add the installed toolset to the PATH. This allows 
+Windows to run programs via the terminal / command prompts (in this case, the Wix Toolset) without having to specify the
+directory path for the program. Specially, you will want to add `C:\Program Files (x86)\WiX Toolset v3.14\bin` to the
+PATH. For general guidance of how to add something to the PATH, please refer to
+[this guide](https://stackoverflow.com/questions/44272416/add-a-folder-to-the-path-environment-variable-in-windows-10-with-screenshots).
+
+Also, the `winMenu` [jpackage property](/docs/05-jpackage-maven-plugin.md) needs to be implemented, or else there will
+be no way to run the program (other than the console, and who the heck uses the terminal to run programs on Windows haha).
 
 ## macOS
 The first requirement for packaging on macOS is... don't... use a real PC...
