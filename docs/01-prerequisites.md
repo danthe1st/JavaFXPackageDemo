@@ -24,7 +24,7 @@ a bit more of a pain, it does actually lead to a much smoother installation proc
 Linux. 
 
 Firstly, you need to install [Wix Toolset v3](https://github.com/wixtoolset/wix3). Whilst wix3 is out of support, it
-is what jpackage is designed to use. (_If anyone knows how to setup jpackage utilising the currently supported wix 
+is what jpackage is designed to use. (_If anyone knows how to set up jpackage utilising the currently supported wix 
 version, please feel free to make a contribution to update this section_).
 
 As it is a windows application, it is required for you to manually add the installed toolset to the PATH. This allows 
