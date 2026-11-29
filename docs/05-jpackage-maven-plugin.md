@@ -38,3 +38,19 @@ the scope of this guide).
 the module-info.java instance.
 - `runtimeImage`: The location of the runtime image to package into the distributable. This is why the [JavaFX Maven Plugin](04-javafx-maven-plugin.md)
 is required to run first. As if it does not, there would be no runtime image to package. 
+
+## Windows-Only Plugin Options:
+Some of the options for jpackage are specifically for Windows builds of the application. However, even if the 
+Windows-only options are present for macOS / Linux builds, they will not cause a failure of the jpackage phase of the 
+build process. Instead, they will simply be ignored. 
+
+The core Windows options are: 
+
+- `winMenu`: Boolean to decide if the installer will add the application to the System menu **(It is highly encouraged
+this be added by default, so the application is runnable outside the console)**.
+- `winShortcut`: Boolean to decide if the installer will create a desktop shortcut for the application.
+- `winDirChooser`: Boolean to decide if the installer will add a dialog to enable the end-user to choose the directory
+to install the application.
+
+There are other options for Windows applications, and can be investigated within the [official jpackage documentation](https://docs.oracle.com/en/java/javase/15/docs/specs/man/jpackage.html).
+_(Note that, whilst the options in the jpackage docs have hyphens, the maven-plugin version uses the camel case equivalent)_.

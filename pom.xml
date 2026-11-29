@@ -135,7 +135,7 @@
                         <runtimeImage>
                             ${project.build.directory}/jlink-runtime
                         </runtimeImage>
-
+                        <winMenu>true</winMenu>
                     </configuration>
                     </execution>
                 </executions>
