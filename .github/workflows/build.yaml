@@ -1,0 +1,37 @@
+name: Build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu, windows, macos]
+    runs-on: ${{ matrix.os }}-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # 6.3.0
+      with:
+        distribution: temurin
+        java-version: '25'
+        cache: 'maven'
+    - name: 'Build project'
+      run: 'mvn verify'
+    - name: 'prepare output directories'
+      run: |
+        mkdir jlink
+        mkdir jpackage
+        mv target/jlink-runtime.zip jlink/runtime-${{ matrix.os }}.zip
+        mv target/jpackage/JavaFXPackageDemo/bin/JavaFXPackageDemo jpackage/installer-${{ matrix.os }} || mv target/jpackage/JavaFXPackageDemo-*.exe jpackage/installer-${{ matrix.os }}.exe
+      shell: bash
+    - name: Upload jlink runtime
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # 7.0.2
+      with:
+        name: runtime-${{ matrix.os }}
+        path: jlink/runtime-${{ matrix.os }}.zip
+        archive: false
+    - name: Upload jpackage artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # 7.0.2
+      with:
+        name: installer-${{ matrix.os }}
+        path: jpackage/*
+        archive: false
