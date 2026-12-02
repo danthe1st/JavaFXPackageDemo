@@ -60,7 +60,8 @@
         <app.version>1.0.0</app.version>
         <app.mainClass>io.senftresearch.javafxpackagedemo/io.senftresearch.javafxpackagedemo.HelloApplication</app.mainClass>
 
-        <jpackage.skip>false</jpackage.skip>
+        <jlink.skip>false</jlink.skip>
+        <jpackage.skip>${jlink.skip}</jpackage.skip>
     </properties>
 
     <dependencies>
@@ -113,6 +114,7 @@
                             <noManPages>true</noManPages>
                             <stripDebug>true</stripDebug>
                             <noHeaderFiles>true</noHeaderFiles>
+                            <skip>${jlink.skip}</skip>
                         </configuration>
                     </execution>
                 </executions>
