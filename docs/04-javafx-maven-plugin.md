@@ -46,5 +46,5 @@ to reduce image size.
 
 Like many other Maven plugins, the ` javafx-maven-plugin` provides a `<skip>` option that allows skipping that goal.
 By default, it can be skipped by passing `-Djavafx.skip` but it can also be set explicitly in a `<configuration>` block.
-This project sets it to `${jlink.skip}` for the execution of `jlink` so that one can run `mvn package -Djlink.skip`
-(or `mvn package -Djlink.skip=true`) to package the application without generating a runtime image.
+This project sets it to `${jlink.skip}` for the execution of `jlink` so that one can run `mvn verify -Djlink.skip`
+(or `mvn verify -Djlink.skip=true`) to package the application without generating a runtime image.
